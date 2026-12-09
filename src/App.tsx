@@ -74,6 +74,21 @@ const translations = {
         description: 'Ein bisschen Glück für zwischendurch',
         alt: 'Feine kleine süße Köstlichkeiten',
       },
+      {
+        name: 'Frische Brötchen',
+        description: 'Goldbraun, knusprig und frisch aus dem Ofen',
+        alt: 'Sechs goldbraune Brötchen frisch aus dem Ofen',
+      },
+      {
+        name: 'Blaubeer-Muffins',
+        description: 'Locker gebacken mit fruchtigen Blaubeeren',
+        alt: 'Frisch gebackene Blaubeer-Muffins',
+      },
+      {
+        name: 'Knusprige Kekse',
+        description: 'Handgemacht und goldbraun gebacken',
+        alt: 'Goldbraune frisch gebackene Kekse',
+      },
     ],
     visitEyebrow: 'Dein Lieblingsplatz in Wien',
     visitTitle: 'Schau vorbei.',
@@ -185,6 +200,21 @@ const translations = {
         description: 'A little bit of happiness for your day',
         alt: 'Delicate little sweet treats',
       },
+      {
+        name: 'Freshly baked rolls',
+        description: 'Golden, crisp and fresh from the oven',
+        alt: 'Six golden brown bread rolls fresh from the oven',
+      },
+      {
+        name: 'Blueberry muffins',
+        description: 'Soft, freshly baked with juicy blueberries',
+        alt: 'Freshly baked blueberry muffins',
+      },
+      {
+        name: 'Homemade cookies',
+        description: 'Handmade and baked until golden',
+        alt: 'Freshly baked golden cookies',
+      },
     ],
     visitEyebrow: 'Your favourite spot in Vienna',
     visitTitle: 'Come on in.',
@@ -251,6 +281,9 @@ const productImages = [
   'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85',
   'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85',
   'https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=900&q=85',
+  'https://images.unsplash.com/photo-1765180804055-d534901a6fc9?auto=format&fit=crop&w=900&q=85',
+  'https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=900&q=85',
+  'https://images.unsplash.com/photo-1726733995322-13779de0111f?auto=format&fit=crop&w=900&q=85',
 ]
 
 function Brand({ label }: { label: string }) {
