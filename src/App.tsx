@@ -7,6 +7,7 @@ import {
   Heart,
   MapPin,
   MessageCircle,
+  Phone,
   Sparkles,
   Store,
   Wheat,
@@ -15,7 +16,10 @@ import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import './App.css'
 
 const currentYear = new Date().getFullYear()
+const businessAddress = 'Fasangasse 32/6, 1030 Wien, Austria'
+const addressHref = `https://maps.google.com/?q=${encodeURIComponent(businessAddress)}`
 const contactNumber = '+436605998584'
+const contactNumberDisplay = '+43 660 5998584'
 const telephoneHref = `tel:${contactNumber}`
 const whatsappHref = 'https://wa.me/436605998584'
 
@@ -32,6 +36,9 @@ const translations = {
     navAbout: 'Über uns',
     navVisit: 'Besuch uns',
     footerTagline: 'Ein kleines Stück Glück, frisch aus dem Ofen.',
+    footerContact: 'Kontakt',
+    footerAddress: 'Fasangasse 32/6, 1030 Wien, Österreich',
+    footerPhoneLabel: 'Telefon',
     legalNav: 'Rechtliche Informationen',
     imprint: 'Impressum',
     privacy: 'Datenschutz',
@@ -41,9 +48,6 @@ const translations = {
     heroDescription:
       'Frisch gebackene Lieblingsstücke, liebevoll von Hand gemacht. Komm vorbei und gönn dir etwas Gutes.',
     explore: 'Entdecke unser Sortiment',
-    findUs: 'So findest du uns',
-    madeWithLove: 'Mit Liebe gemacht',
-    freshEveryMorning: 'Jeden Morgen frisch für dich',
     heroAlt: 'Frisch gebackenes Gebäck in einer Bäckerei',
     fresh: 'Frisch',
     fromThe: 'aus dem',
@@ -106,7 +110,7 @@ const translations = {
     contactDescription:
       'Geburtstag, Feier oder einfach so: Wir freuen uns, gemeinsam mit dir etwas Süßes zu planen.',
     callUs: 'Ruf uns an',
-    whatsappContact: 'WhatsApp: +43 660 5998584',
+    whatsappContact: 'Schreib uns auf WhatsApp',
     cakesOnRequest: 'Torten auf Anfrage',
     bakedWithCare: 'Mit Sorgfalt gebacken',
     followUs: 'Folge uns',
@@ -158,6 +162,9 @@ const translations = {
     navAbout: 'About us',
     navVisit: 'Visit us',
     footerTagline: 'A little bit of happiness, fresh from the oven.',
+    footerContact: 'Contact',
+    footerAddress: businessAddress,
+    footerPhoneLabel: 'Phone',
     legalNav: 'Legal information',
     imprint: 'Legal notice',
     privacy: 'Privacy policy',
@@ -167,9 +174,6 @@ const translations = {
     heroDescription:
       'Freshly baked treats, lovingly handmade. Stop by and treat yourself to something good.',
     explore: 'Explore our selection',
-    findUs: 'How to find us',
-    madeWithLove: 'Made with love',
-    freshEveryMorning: 'Fresh for you every morning',
     heroAlt: 'Freshly baked pastries in a bakery',
     fresh: 'Fresh',
     fromThe: 'from the',
@@ -232,7 +236,7 @@ const translations = {
     contactDescription:
       'A birthday, a celebration or just because: we would love to plan something sweet with you.',
     callUs: 'Give us a call',
-    whatsappContact: 'WhatsApp: +43 660 5998584',
+    whatsappContact: 'WhatsApp us',
     cakesOnRequest: 'Cakes on request',
     bakedWithCare: 'Baked with care',
     followUs: 'Follow us',
@@ -361,6 +365,21 @@ function Footer({ copy }: { copy: Translation }) {
       <div className="footer-main">
         <Brand label={copy.homeLabel} />
         <p>{copy.footerTagline}</p>
+        <address className="footer-contact">
+          <strong className="footer-contact-title">{copy.footerContact}</strong>
+          <a
+            href={addressHref}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <MapPin size={14} aria-hidden="true" />
+            <span>{copy.footerAddress}</span>
+          </a>
+          <a href={telephoneHref} aria-label={`${copy.footerPhoneLabel}: ${contactNumberDisplay}`}>
+            <Phone size={14} aria-hidden="true" />
+            <span>{contactNumberDisplay}</span>
+          </a>
+        </address>
         <nav className="footer-links" aria-label={copy.legalNav}>
           <Link to="/impressum">{copy.imprint}</Link>
           <Link to="/datenschutz">{copy.privacy}</Link>
@@ -395,17 +414,6 @@ function HomePage({ copy }: { copy: Translation }) {
                 {copy.explore}
                 <ArrowRight size={15} />
               </a>
-              <a className="text-link" href="#besuch">
-                {copy.findUs}
-                <ArrowUpRight size={14} />
-              </a>
-            </div>
-            <div className="hero-note">
-              <span className="note-icon"><Heart size={17} /></span>
-              <span>
-                <strong>{copy.madeWithLove}</strong>
-                <small>{copy.freshEveryMorning}</small>
-              </span>
             </div>
           </div>
           <div className="hero-visual">
@@ -539,15 +547,6 @@ function HomePage({ copy }: { copy: Translation }) {
                 {copy.callUs}
                 <ArrowRight size={15} />
               </a>
-              <a
-                className="button button-whatsapp"
-                href={whatsappHref}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <MessageCircle size={16} />
-                {copy.whatsappContact}
-              </a>
             </div>
             <div className="contact-icons">
               <span><CakeSlice size={14} /> {copy.cakesOnRequest}</span>
@@ -555,9 +554,17 @@ function HomePage({ copy }: { copy: Translation }) {
               <span><Heart size={14} /> {copy.followUs}</span>
             </div>
           </div>
-          <span className="contact-decoration" aria-hidden="true">✳</span>
         </section>
       </main>
+      <a
+        className="button button-whatsapp"
+        href={whatsappHref}
+        target="_blank"
+        rel="noreferrer"
+      >
+        <MessageCircle size={16} />
+        {copy.whatsappContact}
+      </a>
       <Footer copy={copy} />
     </>
   )
